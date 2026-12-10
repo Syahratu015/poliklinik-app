@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PasienController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Dokter\JadwalPeriksaController;
 use App\Http\Controllers\Dokter\RiwayatPasienController;
+use App\Http\Controllers\Pasien\RiwayatPendaftaranController;
 use App\Http\Controllers\Pasien\PoliController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
 use Illuminate\Support\Facades\Route;
@@ -26,7 +27,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
-    Route::get('/dashboard', function () {
+    Route::get('dashboard', function () {
         return view('admin.dashboard');
     })->name('admin.dashboard');
     Route::resource('polis', AdminPoliController::class);
@@ -65,4 +66,10 @@ Route::middleware(['auth', 'role:pasien'])->prefix('pasien')->group(function () 
 
     Route::post('/daftar', [PoliController::class, 'submit'])
         ->name('pasien.daftar.submit');
+
+    Route::get('/riwayat', [RiwayatPendaftaranController::class, 'index'])
+        ->name('pasien.riwayat');
+
+        Route::get('/riwayat/{id}/detail', [RiwayatPendaftaranController::class, 'detail'])
+    ->name('pasien.riwayat.detail');
 });

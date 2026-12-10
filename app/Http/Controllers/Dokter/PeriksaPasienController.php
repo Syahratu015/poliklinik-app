@@ -12,19 +12,25 @@ use Illuminate\Support\Facades\Auth;
 
 class PeriksaPasienController extends Controller
 {
-    public function index()
-    {
-        $dokterId = Auth::id();
+    
+public function index()
+{
+    $riwayat = DaftarPoli::with([
+        'pasien',
+        'jadwalPeriksa.dokter.poli',
+        'periksas'
+    ])
+    ->whereHas('jadwalPeriksa', function ($query) {
+        $query->where('id_dokter', Auth::id());
+    })
+    ->latest()
+    ->get();
 
-        $daftarPasien = DaftarPoli::with(['pasien', 'jadwalPeriksa', 'periksas'])
-            ->whereHas('jadwalPeriksa', function ($query) use ($dokterId) {
-                $query->where('id_dokter', $dokterId);
-            })
-            ->orderBy('no_antrian')
-            ->get();
+   return view('dokter.periksa-pasien.index', [
+    'daftarPasien' => $riwayat
+]);
+}
 
-        return view('dokter.periksa-pasien.index', compact('daftarPasien'));
-    }
 
     public function create($id)
     {
@@ -43,11 +49,11 @@ class PeriksaPasienController extends Controller
         $obatIds = json_decode($request->obat_json, true);
 
         $periksa = Periksa::create([
-            'id_daftar_poli' => $request->id_daftar_poli,
-            'tgl_periksa' => now(),
-            'catatan' => $request->catatan,
-            'biaya_periksa' => $request->biaya_periksa + 150000,
-        ]);
+    'id_daftar_poli' => $request->id_daftar_poli,
+    'tgl_periksa' => now(),
+    'catatan' => $request->catatan,
+    'biaya_periksa' => 150000,
+]);
 
         if (is_array($obatIds)) {
             foreach ($obatIds as $idObat) {

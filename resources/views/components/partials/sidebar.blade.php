@@ -80,28 +80,34 @@
         @endif
 
 
-        {{-- ================= PASIEN ================= --}}
-        @if (request()->is('pasien*'))
-            <p class="text-xs uppercase tracking-widest text-indigo-400 px-3 mb-3 mt-6">
-                Menu Pasien
-            </p>
+      {{-- ================= PASIEN ================= --}}
+@if (request()->is('pasien*'))
+    <p class="text-xs uppercase tracking-widest text-indigo-400 px-3 mb-3 mt-6">
+        Menu Pasien
+    </p>
 
-            <div class="space-y-1">
+    <div class="space-y-1">
 
-                <a href="{{ route('pasien.dashboard') }}"
-                    class="{{ $baseLink }} {{ request()->routeIs('pasien.dashboard') ? $active : $inactive }}">
-                    <i class="fas fa-house-medical w-4 text-center"></i>
-                    Dashboard Pasien
-                </a>
+        <a href="{{ route('pasien.dashboard') }}"
+            class="{{ $baseLink }} {{ request()->routeIs('pasien.dashboard') ? $active : $inactive }}">
+            <i class="fas fa-house-medical w-4 text-center"></i>
+            Dashboard Pasien
+        </a>
 
-                <a href="{{ route('pasien.daftar') }}"
-   class="{{ ($baseLink ?? '') . (request()->routeIs('pasien.daftar') ? $active : $inactive) }}">
-    <i class="fas fa-house-medical w-4 text-center"></i>
-    Pendaftaran Periksa
-</a>
+        <a href="{{ route('pasien.daftar') }}"
+            class="{{ $baseLink }} {{ request()->routeIs('pasien.daftar') ? $active : $inactive }}">
+            <i class="fas fa-house-medical w-4 text-center"></i>
+            Pendaftaran Periksa
+        </a>
 
-            </div>
-        @endif
+        <a href="{{ route('pasien.riwayat') }}"
+            class="{{ $baseLink }} {{ request()->routeIs('pasien.riwayat') ? $active : $inactive }}">
+            <i class="fas fa-clock-rotate-left w-4 text-center"></i>
+            Riwayat Pendaftaran
+        </a>
+
+    </div>
+@endif
 
 
         {{-- ================= DOKTER ================= --}}

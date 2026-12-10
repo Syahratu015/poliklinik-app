@@ -35,8 +35,11 @@ class UserSeeder extends Seeder
             ]
         ];
 
-        foreach ($users as $user) {
-            User::create($user);
-        }
+       foreach ($users as $user) {
+    User::updateOrCreate(
+        ['email' => $user['email']],
+        $user
+    );
+}
     }
 }
