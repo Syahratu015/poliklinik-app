@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\AdminPoliController;
 use App\Http\Controllers\Admin\DokterController;
 use App\Http\Controllers\Admin\ObatController;
@@ -39,6 +40,18 @@ Route::post('/register', [AuthController::class, 'register'])
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
+
+    // ==============================
+// PROFILE SEMUA ROLE
+// ==============================
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+});
 
 
 // ==============================
@@ -79,22 +92,14 @@ Route::middleware(['auth', 'role:admin'])
         Route::resource('pasien', PasienController::class);
 
 
-        // Data Obat
-        Route::get('obat/export/excel', [ObatController::class, 'exportExcel'])
-            ->name('obat.export.excel');
-
-        Route::get('obat/export/pdf', [ObatController::class, 'exportPdf'])
-            ->name('obat.export.pdf');
-
-            Route::get('obat/export/excel', [ObatController::class, 'exportExcel'])
+       // Data Obat
+Route::get('obat/export/excel', [ObatController::class, 'exportExcel'])
     ->name('obat.export.excel');
 
 Route::get('obat/export/pdf', [ObatController::class, 'exportPdf'])
     ->name('obat.export.pdf');
 
 Route::resource('obat', ObatController::class);
-        Route::resource('obat', ObatController::class);
-
     });
 
 

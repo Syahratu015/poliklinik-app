@@ -148,6 +148,17 @@
     </div>
 
 
+{{-- ================= PROFILE SEMUA ROLE ================= --}}
+<div class="px-3 pb-4">
+    <a href="{{ route('profile.edit') }}"
+        class="{{ $baseLink }} {{ request()->routeIs('profile.*') ? $active : $inactive }}">
+        <i class="fas fa-user-circle w-4 text-center"></i>
+        Profile
+    </a>
+</div>
+
+
+
     {{-- ================= LOGOUT ================= --}}
     <div class="p-4 border-t border-white/10">
         <form method="POST" action="/logout">
