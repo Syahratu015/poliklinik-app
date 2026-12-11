@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use App\Exports\PasienExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class PasienController extends Controller
 {
@@ -88,4 +91,21 @@ class PasienController extends Controller
             ->with('message', 'Data Pasien berhasil dihapus')
             ->with('type', 'success');
     }
+public function exportExcel()
+{
+    return Excel::download(
+        new PasienExport,
+        'data-pasien.xlsx'
+    );
+}
+
+public function exportPdf()
+{
+    $pasiens = User::where('role', 'pasien')->get();
+
+    $pdf = Pdf::loadView('admin.pasien.pdf', compact('pasiens'))
+        ->setPaper('a4', 'landscape');
+
+    return $pdf->download('data-pasien.pdf');
+}
 }

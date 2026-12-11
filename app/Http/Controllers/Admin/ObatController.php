@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Obat;
+use App\Exports\ObatExport;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ObatController extends Controller
 {
@@ -33,16 +36,21 @@ class ObatController extends Controller
         $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string',
-            'harga' => 'required|integer',
+            'harga' => 'required|integer|min:0',
+            'stok' => 'required|integer|min:0',
         ]);
 
         Obat::create([
             'nama_obat' => $request->nama_obat,
             'kemasan' => $request->kemasan,
             'harga' => $request->harga,
+            'stok' => $request->stok,
         ]);
 
-        return redirect()->route('obat.index')->with('success', 'Data Obat berhasil di Tambah')->with('type', 'success');
+        return redirect()
+            ->route('obat.index')
+            ->with('success', 'Data Obat berhasil di Tambah')
+            ->with('type', 'success');
     }
 
     /**
@@ -61,13 +69,15 @@ class ObatController extends Controller
         $request->validate([
             'nama_obat' => 'required|string|max:255',
             'kemasan' => 'required|string',
-            'harga' => 'required|integer',
+            'harga' => 'required|integer|min:0',
+            'stok' => 'required|integer|min:0',
         ]);
 
         $updateData = [
             'nama_obat' => $request->nama_obat,
             'kemasan' => $request->kemasan,
             'harga' => $request->harga,
+            'stok' => $request->stok,
         ];
 
         $obat->update($updateData);
@@ -84,9 +94,34 @@ class ObatController extends Controller
     public function destroy(Obat $obat)
     {
         $obat->delete();
+
         return redirect()
             ->route('obat.index')
             ->with('success', 'Data Obat berhasil dihapus')
             ->with('type', 'success');
+    }
+
+    /**
+     * Export data obat ke Excel.
+     */
+    public function exportExcel()
+    {
+        return Excel::download(
+            new ObatExport,
+            'data-obat.xlsx'
+        );
+    }
+
+    /**
+     * Export data obat ke PDF.
+     */
+    public function exportPdf()
+    {
+        $obats = Obat::all();
+
+        $pdf = Pdf::loadView('admin.obat.pdf', compact('obats'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->download('data-obat.pdf');
     }
 }
